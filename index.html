@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday IQRA 💗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="19-Sascha-Ende-Simple-New-Happy-Birthday-Melody(chosic.com).mp3">
+<style>
+  :root{
+    --bg:#241023;
+    --bg2:#34163a;
+    --bg3:#3d1b47;
+    --rose:#ff7aa2;
+    --rose-deep:#e14f7a;
+    --gold:#ffd66b;
+    --lavender:#caa6f0;
+    --cream:#fff3ea;
+    --text:#fbeaf0;
+    --text-dim:#e7c9d8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Poppins',sans-serif;
+    background:radial-gradient(ellipse at top, var(--bg3), var(--bg) 70%);
+    color:var(--text);
+    overflow-x:hidden;
+    min-height:100vh;
+  }
+  body.locked{overflow:hidden; height:100vh;}
+  h1,h2,h3{font-family:'Playfair Display',serif;}
+  .script{font-family:'Great Vibes',cursive;}
+  a,button{font-family:inherit;}
+  ::selection{background:var(--rose-deep); color:var(--cream);}
+
+  /* ===== Starfield bg ===== */
+  #stars{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+  #stars span{position:absolute;width:2px;height:2px;background:var(--cream);border-radius:50%;opacity:.5;animation:twinkle 3s infinite ease-in-out;}
+  @keyframes twinkle{0%,100%{opacity:.15;}50%{opacity:.9;}}
+
+  /* ===== LOCK SCREEN ===== */
+  #lockscreen{
+    position:fixed;inset:0;z-index:9999;
+    display:flex;align-items:center;justify-content:center;flex-direction:column;
+    background:radial-gradient(ellipse at 50% 20%, var(--bg3), var(--bg) 75%);
+    text-align:center;padding:24px;transition:opacity .8s ease, visibility .8s ease;
+  }
+  #lockscreen.hidden{opacity:0;visibility:hidden;pointer-events:none;}
+  .lock-icon{font-size:52px;margin-bottom:10px;animation:floatY 3s ease-in-out infinite;}
+  @keyframes floatY{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+  #lockscreen h1{font-size:clamp(28px,6vw,44px);color:var(--gold);letter-spacing:1px;margin-bottom:6px;}
+  #lockscreen p{color:var(--text-dim);margin-bottom:24px;font-size:14px;letter-spacing:.5px;}
+  .pass-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
+  #passInput{
+    background:rgba(255,255,255,.06);
+    border:1px solid var(--lavender);
+    color:var(--cream);
+    padding:14px 18px;border-radius:30px;
+    font-size:16px;letter-spacing:2px;text-align:center;
+    outline:none;width:220px;
+  }
+  #passInput:focus{border-color:var(--gold); box-shadow:0 0 0 3px rgba(255,214,107,.2);}
+  #unlockBtn, .btn{
+    background:linear-gradient(135deg,var(--rose),var(--rose-deep));
+    color:#fff;border:none;padding:14px 26px;border-radius:30px;
+    font-weight:600;font-size:15px;cursor:pointer;letter-spacing:.5px;
+    box-shadow:0 8px 20px rgba(225,79,122,.35);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  #unlockBtn:hover, .btn:hover{transform:translateY(-3px); box-shadow:0 12px 26px rgba(225,79,122,.5);}
+  #lockError{color:#ff9d9d;margin-top:14px;font-size:13px;min-height:18px;}
+  .shake{animation:shakeAnim .4s;}
+  @keyframes shakeAnim{
+    0%,100%{transform:translateX(0);}
+    20%{transform:translateX(-10px);}
+    40%{transform:translateX(10px);}
+    60%{transform:translateX(-8px);}
+    80%{transform:translateX(8px);}
+  }
+  #lockscreen .hint{margin-top:18px;font-size:12px;color:var(--text-dim);opacity:.6;}
+
+  /* ===== MAIN WRAPPER ===== */
+  #main{position:relative;z-index:1;}
+
+  /* ===== NAV / COUNTDOWN BAR ===== */
+  .countdown-bar{
+    position:sticky;top:0;z-index:50;
+    background:rgba(36,16,35,.85);backdrop-filter:blur(8px);
+    padding:12px 16px;display:flex;justify-content:center;gap:18px;flex-wrap:wrap;
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .countdown-item{text-align:center;min-width:56px;}
+  .countdown-item .num{font-family:'Playfair Display',serif;font-size:22px;color:var(--gold);font-weight:700;}
+  .countdown-item .lab{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-dim);}
+
+  /* ===== HERO ===== */
+  .hero{
+    min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:60px 20px 40px;position:relative;
+  }
+  .eyebrow{letter-spacing:4px;font-size:12px;color:var(--lavender);text-transform:uppercase;margin-bottom:14px;}
+  .hero h1{font-size:clamp(20px,4vw,26px);color:var(--text-dim);font-weight:500;}
+  .hero .name{
+    font-family:'Great Vibes',cursive;
+    font-size:clamp(64px,14vw,140px);
+    background:linear-gradient(135deg,var(--gold),var(--rose) 60%,var(--lavender));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    line-height:1;margin:6px 0 14px;
+  }
+  .hero .sub{max-width:520px;color:var(--text-dim);font-size:15px;line-height:1.7;margin-bottom:34px;}
+
+  /* ===== CAKE ===== */
+  .cake-wrap{position:relative;display:flex;flex-direction:column;align-items:center;margin-top:10px;}
+  .cake{position:relative;width:220px;}
+  .plate{width:260px;height:16px;background:linear-gradient(180deg,#5a2a55,#3d1b47);border-radius:50%;margin-left:-20px;box-shadow:0 8px 20px rgba(0,0,0,.4);}
+  .tier{width:100%;border-radius:10px;position:relative;box-shadow:inset 0 -8px 14px rgba(0,0,0,.2), 0 6px 14px rgba(0,0,0,.3);}
+  .tier1{height:60px;background:linear-gradient(180deg,#ffe0ec,#ff9fc0);margin-top:-8px;}
+  .tier2{height:50px;width:170px;margin:0 auto -8px;background:linear-gradient(180deg,#fff0d9,#ffd66b);border-radius:10px;position:relative;top:-4px;}
+  .drip{position:absolute;bottom:-6px;left:0;right:0;height:14px;background:repeating-radial-gradient(circle at 10px 0, var(--rose-deep) 0 6px, transparent 7px 20px);opacity:.8;}
+  .candles{position:absolute;top:-46px;left:0;right:0;display:flex;justify-content:center;gap:14px;}
+  .candle{width:6px;height:36px;background:linear-gradient(180deg,var(--lavender),var(--rose-deep));border-radius:3px;position:relative;cursor:pointer;}
+  .flame{
+    position:absolute;top:-16px;left:50%;transform:translateX(-50%);
+    width:10px;height:16px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+    background:radial-gradient(circle at 50% 70%, #fff6c8, var(--gold) 60%, #ff8a3d 100%);
+    opacity:0;transition:opacity .3s ease;filter:blur(.2px);
+  }
+  .candle.lit .flame{opacity:1;animation:flicker 1s infinite ease-in-out;}
+  @keyframes flicker{0%,100%{transform:translateX(-50%) scaleY(1) rotate(-1deg);}50%{transform:translateX(-50%) scaleY(1.15) rotate(2deg);}}
+  .cake-hint{font-size:12px;color:var(--text-dim);margin-top:16px;opacity:.75;}
+  .cake-msg{margin-top:18px;font-family:'Great Vibes',cursive;font-size:30px;color:var(--gold);min-height:40px;opacity:0;transition:opacity .6s ease;}
+  .cake-msg.show{opacity:1;}
+
+  /* ===== SECTION GENERIC ===== */
+  section{padding:70px 20px;max-width:900px;margin:0 auto;position:relative;}
+  .section-title{text-align:center;font-size:clamp(24px,4vw,34px);margin-bottom:10px;color:var(--cream);}
+  .section-title .accent{color:var(--rose);}
+  .section-sub{text-align:center;color:var(--text-dim);font-size:14px;margin-bottom:40px;}
+
+  /* ===== MINI GAME: catch the hearts ===== */
+  #gameSection{text-align:center;}
+  #gameArea{
+    position:relative;width:100%;max-width:640px;height:380px;margin:0 auto;
+    background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01));
+    border:1px solid rgba(255,255,255,.1);border-radius:20px;overflow:hidden;
+  }
+  .falling-heart{position:absolute;top:-40px;font-size:28px;cursor:pointer;user-select:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.3));animation-name:fall;animation-timing-function:linear;}
+  @keyframes fall{to{transform:translateY(420px);}}
+  #gameHud{display:flex;justify-content:center;gap:30px;margin:20px 0;font-size:14px;color:var(--text-dim);}
+  #gameHud b{color:var(--gold);font-size:18px;}
+  #gameStartBtn{margin-top:10px;}
+  #gameOverlayMsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:rgba(36,16,35,.55);backdrop-filter:blur(2px);text-align:center;padding:20px;}
+  #continueBtn{display:none;margin-top:26px;}
+
+  /* ===== REVEAL / LOCKED SECTION ===== */
+  #revealSection{opacity:.35;filter:blur(2px);pointer-events:none;transition:opacity .8s ease, filter .8s ease;}
+  #revealSection.unlocked{opacity:1;filter:blur(0);pointer-events:auto;}
+  .btn-grid{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:20px;}
+  .action-btn{
+    background:rgba(255,255,255,.05);border:1px solid var(--lavender);
+    color:var(--cream);padding:16px 24px;border-radius:16px;font-size:14px;font-weight:500;
+    cursor:pointer;min-width:150px;display:flex;flex-direction:column;align-items:center;gap:8px;
+    transition:transform .25s ease, background .25s ease, border-color .25s ease;
+  }
+  .action-btn .emoji{font-size:26px;}
+  .action-btn:hover{transform:translateY(-6px); background:rgba(255,122,162,.12); border-color:var(--rose);}
+  .action-btn.done{border-color:var(--gold); background:rgba(255,214,107,.08);}
+
+  /* ===== overlays reveal boxes ===== */
+  .reveal-box{
+    margin-top:30px;padding:26px;border-radius:20px;background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.1);display:none;text-align:center;
+  }
+  .reveal-box.show{display:block;animation:popIn .5s ease;}
+  @keyframes popIn{from{opacity:0;transform:scale(.9) translateY(10px);}to{opacity:1;transform:scale(1) translateY(0);}}
+
+  .dua-card{padding:18px;border:1px dashed var(--lavender);border-radius:14px;margin-bottom:14px;text-align:left;}
+  .dua-card h4{color:var(--gold);margin-bottom:6px;font-size:15px;}
+  .dua-card p{color:var(--text-dim);font-size:14px;line-height:1.7;}
+
+  .photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;}
+  .photo-frame{
+    aspect-ratio:1/1;border-radius:14px;overflow:hidden;border:2px solid var(--rose);
+    background:linear-gradient(135deg,var(--bg3),var(--bg2));
+    display:flex;align-items:center;justify-content:center;position:relative;
+  }
+  .photo-frame img{width:100%;height:100%;object-fit:cover;display:block;}
+  .photo-fallback{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--text-dim);font-size:11px;padding:8px;text-align:center;}
+  .photo-fallback .emoji{font-size:28px;}
+
+  #giftBox{cursor:pointer;font-size:70px;transition:transform .3s ease;display:inline-block;}
+  #giftBox:hover{transform:scale(1.08) rotate(-3deg);}
+  #giftBox.opened{animation:giftPop .5s ease;}
+  @keyframes giftPop{0%{transform:scale(1);}50%{transform:scale(1.3) rotate(8deg);}100%{transform:scale(1);}}
+
+  .love-btn-wrap{text-align:center;margin-top:10px;}
+  #loveBtn{font-size:16px;padding:18px 34px;}
+
+  footer{text-align:center;padding:50px 20px 70px;color:var(--text-dim);font-size:13px;}
+  footer .script{font-size:26px;color:var(--rose);display:block;margin-bottom:8px;}
+
+  /* ===== Floating / falling FX layers (fixed, above everything) ===== */
+  #fxLayer{position:fixed;inset:0;z-index:4000;pointer-events:none;overflow:hidden;}
+  .fx-item{position:absolute;will-change:transform,opacity;}
+  .balloon{width:44px;height:56px;border-radius:50% 50% 50% 50%/55% 55% 45% 45%;position:relative;bottom:-60px;animation:riseUp linear forwards;}
+  .balloon::after{content:'';position:absolute;left:50%;bottom:-40px;width:1px;height:40px;background:rgba(255,255,255,.4);}
+  @keyframes riseUp{to{transform:translateY(-120vh) translateX(var(--drift,0px)) rotate(var(--rot,0deg));opacity:0;}}
+  .confetti-piece{width:8px;height:14px;top:-20px;animation:confettiFall linear forwards;}
+  @keyframes confettiFall{to{transform:translateY(110vh) rotate(720deg);opacity:.9;}}
+  .flower-piece{font-size:26px;top:-30px;animation:flowerFall linear forwards;}
+  @keyframes flowerFall{to{transform:translateY(110vh) rotate(360deg);opacity:.2;}}
+  .float-photo{
+    position:absolute;width:110px;height:110px;border-radius:14px;overflow:hidden;
+    border:3px solid var(--rose);box-shadow:0 10px 24px rgba(0,0,0,.4);
+    animation:floatAround 6s ease-in-out infinite;
+  }
+  .float-photo img{width:100%;height:100%;object-fit:cover;}
+  @keyframes floatAround{
+    0%{transform:translate(0,0) rotate(0deg);}
+    25%{transform:translate(20px,-30px) rotate(4deg);}
+    50%{transform:translate(-10px,-60px) rotate(-3deg);}
+    75%{transform:translate(-25px,-20px) rotate(3deg);}
+    100%{transform:translate(0,0) rotate(0deg);}
+  }
+  #fireworksCanvas{position:fixed;inset:0;z-index:3500;pointer-events:none;}
+
+  @media (max-width:480px){
+    .cake{width:180px;}
+    .tier2{width:140px;}
+    section{padding:50px 16px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important;}
+  }
+</style>
+</head>
+<body class="locked">
+
+<div id="stars"></div>
+<div id="fxLayer"></div>
+<canvas id="fireworksCanvas"></canvas>
+
+<!-- ============ LOCK SCREEN ============ -->
+<div id="lockscreen">
+  <div class="lock-icon">🔒💗</div>
+  <h1>A Little Secret for<br><span class="script" style="font-size:1.6em;">Iqra</span></h1>
+  <p>Enter the date to unlock your surprise</p>
+  <div class="pass-row">
+    <input type="text" id="passInput" placeholder="e.g. 09 August" autocomplete="off">
+    <button id="unlockBtn">Unlock 🔓</button>
+  </div>
+  <div id="lockError"></div>
+  <div class="hint">hint: it's a very special day in August ✨</div>
+</div>
+
+<!-- ============ MAIN CONTENT ============ -->
+<div id="main">
+
+  <div class="countdown-bar">
+    <div class="countdown-item"><div class="num" id="cdDays">00</div><div class="lab">Days</div></div>
+    <div class="countdown-item"><div class="num" id="cdHours">00</div><div class="lab">Hours</div></div>
+    <div class="countdown-item"><div class="num" id="cdMins">00</div><div class="lab">Mins</div></div>
+    <div class="countdown-item"><div class="num" id="cdSecs">00</div><div class="lab">Secs</div></div>
+    <div class="countdown-item" style="min-width:auto;"><div class="num" style="font-size:16px;">🎂</div><div class="lab">to Iqra's Day</div></div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="eyebrow">Happy Birthday</div>
+    <h1>Today the stars shine a little brighter for</h1>
+    <div class="name">Iqra</div>
+    <p class="sub">May this new year of your life be wrapped in laughter, soaked in blessings, and filled with every single dream your heart quietly holds. This little page is just for you 🎀</p>
+
+    <div class="cake-wrap">
+      <div class="candles" id="candles">
+        <div class="candle" data-i="1"><span class="flame"></span></div>
+        <div class="candle" data-i="2"><span class="flame"></span></div>
+        <div class="candle" data-i="3"><span class="flame"></span></div>
+        <div class="candle" data-i="4"><span class="flame"></span></div>
+        <div class="candle" data-i="5"><span class="flame"></span></div>
+      </div>
+      <div class="cake">
+        <div class="tier tier2"><div class="drip"></div></div>
+        <div class="tier tier1"><div class="drip"></div></div>
+        <div class="plate"></div>
+      </div>
+      <div class="cake-hint">🕯️ light the candles, then make a wish and blow them out</div>
+      <button class="btn" id="blowBtn" style="margin-top:14px;">Blow the Candles 💨</button>
+      <div class="cake-msg" id="cakeMsg">Wish granted, Iqra 🤍</div>
+    </div>
+  </section>
+
+  <!-- MINI GAME -->
+  <section id="gameSection" data-confetti="soft">
+    <h2 class="section-title">Catch the <span class="accent">Hearts</span> 💕</h2>
+    <p class="section-sub">Collect a few hearts falling from the sky to unlock your surprise below</p>
+    <div id="gameHud">
+      <div>Score: <b id="scoreVal">0</b> / <span id="targetVal">12</span></div>
+      <div>Time: <b id="timeVal">25</b>s</div>
+    </div>
+    <div id="gameArea">
+      <div id="gameOverlayMsg">
+        <div style="font-size:40px;">💖</div>
+        <p style="color:var(--text-dim);font-size:14px;max-width:280px;">Tap "Start" and catch the falling hearts before time runs out!</p>
+        <button class="btn" id="gameStartBtn">Start Catching 💗</button>
+      </div>
+    </div>
+    <div style="text-align:center;">
+      <button class="btn" id="continueBtn">Unlock the Surprise 🎁</button>
+    </div>
+  </section>
+
+  <!-- REVEAL SECTION -->
+  <section id="revealSection" data-confetti="soft">
+    <h2 class="section-title">For You, <span class="accent">Iqra</span> 🎀</h2>
+    <p class="section-sub">Tap each one — go in any order you like</p>
+
+    <div class="btn-grid">
+      <button class="action-btn" id="celebrateBtn"><span class="emoji">🎆</span>Celebrate</button>
+      <button class="action-btn" id="duaBtn"><span class="emoji">🤲</span>Duas & Prayers</button>
+      <button class="action-btn" id="photoBtn"><span class="emoji">📷</span>Her Pictures</button>
+      <button class="action-btn" id="giftBtn"><span class="emoji">🎁</span>Open Gift</button>
+    </div>
+
+    <!-- CELEBRATE reveal -->
+    <div class="reveal-box" id="celebrateBox">
+      <h3 style="color:var(--gold);">🎉 Let's Celebrate! 🎉</h3>
+      <p style="color:var(--text-dim);margin-top:8px;">Balloons, flowers and fireworks — just for you, Iqra.</p>
+    </div>
+
+    <!-- DUA reveal -->
+    <div class="reveal-box" id="duaBox">
+      <h3 style="color:var(--gold);margin-bottom:16px;">Duas & Prayers for Iqra 🤲</h3>
+      <div class="dua-card">
+        <h4>🌙 For Barakah in Her Life</h4>
+        <p>Ya Allah, bless Iqra's new year with barakah in every hour of it — in her health, her family, her efforts, and her heart. Make this year easier than the last, and sweeter than she imagined.</p>
+      </div>
+      <div class="dua-card">
+        <h4>🤍 For Her Heart</h4>
+        <p>Ya Allah, fill her heart with sukoon, her days with ease, and her path with light. Keep her safe from grief, protected from harm, and always near to those who love her.</p>
+      </div>
+      <div class="dua-card">
+        <h4>✨ For Her Dreams</h4>
+        <p>Ameen — may every dua she has whispered quietly be answered, every dream she holds be blessed, and every dua made for her today be accepted. Happy birthday, Iqra — Ameen ya Rabb.</p>
+      </div>
+    </div>
+
+    <!-- PHOTOS reveal -->
+    <div class="reveal-box" id="photoBox">
+      <h3 style="color:var(--gold);margin-bottom:16px;">Some of Our Favorite Moments 📸</h3>
+      <div class="photo-grid">
+        <div class="photo-frame"><img src="WhatsApp Image 2026-08-03 at 9.43.18 AM.jpeg" alt="Iqra" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><div class="photo-fallback" style="display:none;"><span class="emoji">🖼️</span>photo1.jpg</div></div>
+        <div class="photo-frame"><img src="WhatsApp Image 2026-08-03 at 9.43.19 AM (1).jpeg" alt="Iqra" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><div class="photo-fallback" style="display:none;"><span class="emoji">🖼️</span>photo2.jpg</div></div>
+        <div class="photo-frame"><img src="WhatsApp Image 2026-08-03 at 9.43.19 AM.jpeg" alt="Iqra" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><div class="photo-fallback" style="display:none;"><span class="emoji">🖼️</span>photo3.jpg</div></div>
+        <div class="photo-frame"><img src="WhatsApp Image 2026-08-03 at 9.43.20 AM.jpeg" alt="Iqra" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><div class="photo-fallback" style="display:none;"><span class="emoji">🖼️</span>photo4.jpg</div></div>
+        <div class="photo-frame"><img src="WhatsApp Image 2026-08-03 at 9.43.21 AM.jpeg" alt="Iqra" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><div class="photo-fallback" style="display:none;"><span class="emoji">🖼️</span>photo5.jpg</div></div>
+        <div class="photo-frame"><img src="WhatsApp Image 2026-08-03 at 9.43.22 AM.jpeg" alt="Iqra" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><div class="photo-fallback" style="display:none;"><span class="emoji">🖼️</span>photo6.jpg</div></div>
+      </div>
+      <p style="font-size:12px;color:var(--text-dim);margin-top:14px;opacity:.7;">(put her real photos in the /images folder named photo1.jpg – photo6.jpg)</p>
+    </div>
+
+    <!-- GIFT reveal -->
+    <div class="reveal-box" id="giftBox2">
+      <div id="giftBox">🎁</div>
+      <p style="color:var(--text-dim);margin-top:10px;font-size:13px;">tap the gift</p>
+      <div id="giftInner" style="display:none;margin-top:20px;">
+        <div class="photo-frame" style="max-width:220px;margin:0 auto;">
+          <img src="WhatsApp Image 2026-08-03 at 11.11.34 PM.jpeg" alt="Iqra" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="photo-fallback" style="display:none;"><span class="emoji">💝</span>gift.jpg</div>
+        </div>
+        <p class="script" style="font-size:26px;color:var(--gold);margin-top:14px;">You are the gift, Iqra 🤍</p>
+      </div>
+    </div>
+
+    <!-- I LOVE YOU -->
+    <div class="love-btn-wrap">
+      <button class="btn" id="loveBtn">I Love You 🤍</button>
+    </div>
+  </section>
+
+  <footer>
+    <span class="script">Happy Birthday, Iqra</span>
+    made with 🤍 just for you
+  </footer>
+</div>
+
+<script>
+/* ============================================================
+   0. STARFIELD
+=============================================================*/
+(function(){
+  const stars = document.getElementById('stars');
+  for(let i=0;i<60;i++){
+    const s = document.createElement('span');
+    s.style.left = Math.random()*100+'%';
+    s.style.top = Math.random()*100+'%';
+    s.style.animationDelay = (Math.random()*3)+'s';
+    stars.appendChild(s);
+  }
+})();
+
+/* ============================================================
+   1. LOCK SCREEN — password = her birthday (09 August)
+=============================================================*/
+const validPasswords = ['09august','9august','09aug','9aug','0908','08/09','09/08','08-09','09-08','august9','9thaugust','09thaugust'];
+function normalize(str){
+  return str.toLowerCase().replace(/\s+/g,'').replace(/[^a-z0-9\/\-]/g,'');
+}
+const passInput = document.getElementById('passInput');
+const unlockBtn = document.getElementById('unlockBtn');
+const lockError = document.getElementById('lockError');
+const lockscreen = document.getElementById('lockscreen');
+
+function tryUnlock(){
+  const val = normalize(passInput.value);
+  if(validPasswords.includes(val)){
+    lockscreen.classList.add('hidden');
+    document.body.classList.remove('locked');
+    burstConfetti(60);
+  } else {
+    lockError.textContent = "That's not quite it... try again 💭";
+    lockscreen.querySelector('.pass-row').classList.remove('shake');
+    void lockscreen.offsetWidth;
+    lockscreen.querySelector('.pass-row').classList.add('shake');
+  }
+}
+unlockBtn.addEventListener('click', tryUnlock);
+passInput.addEventListener('keydown', e=>{ if(e.key==='Enter') tryUnlock(); });
+
+/* ============================================================
+   2. COUNTDOWN to Aug 9 (next occurrence)
+=============================================================*/
+function nextBirthday(){
+  const now = new Date();
+  let year = now.getFullYear();
+  let target = new Date(year, 7, 9, 0,0,0); // month is 0-indexed, 7 = August
+  if(target < now){ target = new Date(year+1, 7, 9, 0,0,0); }
+  return target;
+}
+function updateCountdown(){
+  const target = nextBirthday();
+  const now = new Date();
+  let diff = target - now;
+  if(diff < 0) diff = 0;
+  const days = Math.floor(diff/(1000*60*60*24));
+  const hours = Math.floor((diff/(1000*60*60))%24);
+  const mins = Math.floor((diff/(1000*60))%60);
+  const secs = Math.floor((diff/1000)%60);
+  document.getElementById('cdDays').textContent = String(days).padStart(2,'0');
+  document.getElementById('cdHours').textContent = String(hours).padStart(2,'0');
+  document.getElementById('cdMins').textContent = String(mins).padStart(2,'0');
+  document.getElementById('cdSecs').textContent = String(secs).padStart(2,'0');
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+/* ============================================================
+   3. INTERACTIVE CAKE
+=============================================================*/
+const candles = document.querySelectorAll('.candle');
+candles.forEach(c=>{
+  c.addEventListener('click', ()=>{
+    c.classList.toggle('lit');
+  });
+});
+document.getElementById('blowBtn').addEventListener('click', ()=>{
+  const anyLit = document.querySelector('.candle.lit');
+  if(!anyLit){
+    candles.forEach(c=>c.classList.add('lit'));
+    return;
+  }
+  candles.forEach(c=>c.classList.remove('lit'));
+  document.getElementById('cakeMsg').classList.add('show');
+  burstConfetti(40);
+});
+
+/* ============================================================
+   4. MINI GAME — Catch the Hearts
+=============================================================*/
+const gameArea = document.getElementById('gameArea');
+const gameOverlayMsg = document.getElementById('gameOverlayMsg');
+const gameStartBtn = document.getElementById('gameStartBtn');
+const scoreVal = document.getElementById('scoreVal');
+const timeVal = document.getElementById('timeVal');
+const targetVal = document.getElementById('targetVal');
+const continueBtn = document.getElementById('continueBtn');
+
+let score = 0;
+const TARGET_SCORE = 12;
+let timeLeft = 25;
+let gameTimer = null;
+let spawnTimer = null;
+let gameActive = false;
+targetVal.textContent = TARGET_SCORE;
+
+function spawnHeart(){
+  if(!gameActive) return;
+  const heart = document.createElement('div');
+  heart.className = 'falling-heart';
+  const emojis = ['💗','💖','💕','❤️','💓'];
+  heart.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+  const areaW = gameArea.clientWidth;
+  heart.style.left = Math.random()*(areaW-30)+'px';
+  const duration = 3 + Math.random()*2;
+  heart.style.animationDuration = duration+'s';
+  heart.addEventListener('click', ()=>{
+    if(!gameActive) return;
+    score++;
+    scoreVal.textContent = score;
+    heart.remove();
+    burstConfettiAt(heart.getBoundingClientRect(), 6);
+    if(score >= TARGET_SCORE){ endGame(true); }
+  });
+  heart.addEventListener('animationend', ()=> heart.remove());
+  gameArea.appendChild(heart);
+}
+
+function startGame(){
+  gameOverlayMsg.style.display = 'none';
+  score = 0; scoreVal.textContent = 0;
+  timeLeft = 25; timeVal.textContent = timeLeft;
+  gameActive = true;
+  spawnTimer = setInterval(spawnHeart, 550);
+  gameTimer = setInterval(()=>{
+    timeLeft--;
+    timeVal.textContent = timeLeft;
+    if(timeLeft<=0){ endGame(score>=Math.floor(TARGET_SCORE*0.5)); }
+  },1000);
+}
+gameStartBtn.addEventListener('click', startGame);
+
+function endGame(success){
+  gameActive = false;
+  clearInterval(spawnTimer);
+  clearInterval(gameTimer);
+  document.querySelectorAll('.falling-heart').forEach(h=>h.remove());
+  gameOverlayMsg.style.display = 'flex';
+  gameOverlayMsg.innerHTML = success
+    ? `<div style="font-size:40px;">🥳</div><p style="color:var(--text-dim);font-size:14px;">You collected ${score} hearts! Iqra, your surprise is ready.</p>`
+    : `<div style="font-size:40px;">💗</div><p style="color:var(--text-dim);font-size:14px;">Nice try! Collected ${score} hearts. Want to try again?</p><button class="btn" id="retryBtn">Try Again</button>`;
+  if(success){
+    continueBtn.style.display = 'inline-block';
+    burstConfetti(80);
+  } else {
+    document.getElementById('retryBtn')?.addEventListener('click', startGame);
+  }
+}
+
+continueBtn.addEventListener('click', ()=>{
+  document.getElementById('revealSection').classList.add('unlocked');
+  document.getElementById('revealSection').scrollIntoView({behavior:'smooth'});
+  burstConfetti(100);
+});
+
+/* ============================================================
+   5. FX LAYER — confetti, balloons, flowers, fireworks
+=============================================================*/
+const fxLayer = document.getElementById('fxLayer');
+const palette = ['#ff7aa2','#ffd66b','#caa6f0','#e14f7a','#fff3ea','#9be8c8'];
+
+function burstConfetti(count){
+  for(let i=0;i<count;i++){
+    const p = document.createElement('div');
+    p.className = 'fx-item confetti-piece';
+    p.style.left = Math.random()*100+'vw';
+    p.style.background = palette[Math.floor(Math.random()*palette.length)];
+    p.style.animationDuration = (2.5+Math.random()*1.5)+'s';
+    p.style.borderRadius = Math.random()>.5 ? '50%' : '2px';
+    fxLayer.appendChild(p);
+    setTimeout(()=>p.remove(), 4200);
+  }
+}
+function burstConfettiAt(rect, count){
+  for(let i=0;i<count;i++){
+    const p = document.createElement('div');
+    p.className = 'fx-item confetti-piece';
+    p.style.left = (rect.left + Math.random()*20)+'px';
+    p.style.top = rect.top+'px';
+    p.style.background = palette[Math.floor(Math.random()*palette.length)];
+    p.style.animationDuration = (1.2+Math.random()*.8)+'s';
+    fxLayer.appendChild(p);
+    setTimeout(()=>p.remove(), 2200);
+  }
+}
+function launchBalloons(count){
+  for(let i=0;i<count;i++){
+    const b = document.createElement('div');
+    b.className = 'fx-item balloon';
+    b.style.left = (5+Math.random()*90)+'vw';
+    b.style.background = `linear-gradient(160deg, ${palette[Math.floor(Math.random()*palette.length)]}, #fff2)`;
+    b.style.setProperty('--drift', (Math.random()*80-40)+'px');
+    b.style.setProperty('--rot', (Math.random()*30-15)+'deg');
+    b.style.animationDuration = (5+Math.random()*3)+'s';
+    fxLayer.appendChild(b);
+    setTimeout(()=>b.remove(), 9000);
+  }
+}
+function launchFlowers(count){
+  const flowers = ['🌸','🌷','🌹','🌼','💐'];
+  for(let i=0;i<count;i++){
+    const f = document.createElement('div');
+    f.className = 'fx-item flower-piece';
+    f.textContent = flowers[Math.floor(Math.random()*flowers.length)];
+    f.style.left = Math.random()*100+'vw';
+    f.style.animationDuration = (4+Math.random()*2)+'s';
+    fxLayer.appendChild(f);
+    setTimeout(()=>f.remove(), 6200);
+  }
+}
+
+/* Fireworks on canvas */
+const fwCanvas = document.getElementById('fireworksCanvas');
+const fwCtx = fwCanvas.getContext('2d');
+function resizeCanvas(){ fwCanvas.width = window.innerWidth; fwCanvas.height = window.innerHeight; }
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+let fireworkParticles = [];
+function spawnFirework(){
+  const x = Math.random()*fwCanvas.width*0.8 + fwCanvas.width*0.1;
+  const y = Math.random()*fwCanvas.height*0.4 + fwCanvas.height*0.1;
+  const color = palette[Math.floor(Math.random()*palette.length)];
+  const count = 34;
+  for(let i=0;i<count;i++){
+    const angle = (Math.PI*2*i)/count;
+    const speed = 2+Math.random()*3;
+    fireworkParticles.push({
+      x,y,
+      vx: Math.cos(angle)*speed,
+      vy: Math.sin(angle)*speed,
+      life: 60+Math.random()*20,
+      color
+    });
+  }
+}
+function fireworksLoop(){
+  fwCtx.clearRect(0,0,fwCanvas.width,fwCanvas.height);
+  fireworkParticles.forEach(p=>{
+    p.x += p.vx; p.y += p.vy; p.vy += 0.03; p.life--;
+    fwCtx.globalAlpha = Math.max(p.life/80,0);
+    fwCtx.fillStyle = p.color;
+    fwCtx.beginPath();
+    fwCtx.arc(p.x,p.y,2.4,0,Math.PI*2);
+    fwCtx.fill();
+  });
+  fwCtx.globalAlpha = 1;
+  fireworkParticles = fireworkParticles.filter(p=>p.life>0);
+  requestAnimationFrame(fireworksLoop);
+}
+fireworksLoop();
+function runFireworksShow(){
+  let bursts = 0;
+  const iv = setInterval(()=>{
+    spawnFirework();
+    bursts++;
+    if(bursts>=6) clearInterval(iv);
+  }, 450);
+}
+
+/* ============================================================
+   6. ACTION BUTTONS — celebrate / dua / photos / gift / love
+=============================================================*/
+document.getElementById('celebrateBtn').addEventListener('click', function(){
+  this.classList.add('done');
+  document.getElementById('celebrateBox').classList.add('show');
+  launchBalloons(14);
+  launchFlowers(16);
+  runFireworksShow();
+  burstConfetti(70);
+});
+
+document.getElementById('duaBtn').addEventListener('click', function(){
+  this.classList.add('done');
+  const box = document.getElementById('duaBox');
+  box.classList.add('show');
+  box.scrollIntoView({behavior:'smooth', block:'center'});
+});
+
+document.getElementById('photoBtn').addEventListener('click', function(){
+  this.classList.add('done');
+  const box = document.getElementById('photoBox');
+  box.classList.add('show');
+  box.scrollIntoView({behavior:'smooth', block:'center'});
+  burstConfetti(30);
+});
+
+document.getElementById('giftBtn').addEventListener('click', function(){
+  this.classList.add('done');
+  document.getElementById('giftBox2').classList.add('show');
+  document.getElementById('giftBox2').scrollIntoView({behavior:'smooth', block:'center'});
+});
+
+document.getElementById('giftBox').addEventListener('click', function(){
+  this.classList.add('opened');
+  document.getElementById('giftInner').style.display = 'block';
+  burstConfetti(60);
+});
+
+document.getElementById('loveBtn').addEventListener('click', function(){
+  burstConfetti(50);
+  runFireworksShow();
+  const srcs = ['images/photo1.jpg','images/photo2.jpg','images/photo3.jpg','images/photo4.jpg','images/photo5.jpg'];
+  srcs.forEach((src,i)=>{
+    setTimeout(()=>{
+      const p = document.createElement('div');
+      p.className = 'fx-item float-photo';
+      p.style.left = (10+Math.random()*70)+'vw';
+      p.style.top = (15+Math.random()*55)+'vh';
+      p.style.animationDelay = (Math.random()*1.5)+'s';
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = 'Iqra';
+      img.onerror = function(){
+        p.style.display='flex'; p.style.alignItems='center'; p.style.justifyContent='center';
+        p.style.background = 'linear-gradient(135deg,var(--bg3),var(--bg2))';
+        p.style.fontSize='34px'; p.textContent='🤍';
+      };
+      p.appendChild(img);
+      fxLayer.appendChild(p);
+      setTimeout(()=>p.remove(), 7000);
+    }, i*250);
+  });
+});
+
+/* ============================================================
+   7. CONFETTI BURST ON SCROLL (IntersectionObserver)
+=============================================================*/
+const confettiSections = document.querySelectorAll('[data-confetti]');
+const seen = new WeakSet();
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting && !seen.has(entry.target)){
+      seen.add(entry.target);
+      burstConfetti(24);
+    }
+  });
+},{threshold:0.4});
+confettiSections.forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
